@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluetooth Web Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔵 Bluetooth Web Interface</h1>
+            <p>Connect and communicate with Bluetooth devices</p>
+        </header>
+
+        <main>
+            <!-- Connection Section -->
+            <section class="connection-section">
+                <h2>Device Connection</h2>
+                <div class="connection-controls">
+                    <button id="scanBtn" class="btn btn-primary">
+                        <span class="btn-icon">🔍</span>
+                        Scan for Devices
+                    </button>
+                    <button id="disconnectBtn" class="btn btn-secondary" disabled>
+                        <span class="btn-icon">🔌</span>
+                        Disconnect
+                    </button>
+                </div>
+                
+                <div class="status-indicator">
+                    <div id="connectionStatus" class="status disconnected">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Disconnected</span>
+                    </div>
+                    <div id="deviceInfo" class="device-info hidden">
+                        <strong>Connected to:</strong> <span id="deviceName">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messaging Section -->
+            <section class="messaging-section">
+                <h2>Message Communication</h2>
+                
+                <!-- Message Display -->
+                <div class="message-container">
+                    <div class="message-log-header">
+                        <label class="autoscroll-toggle">
+                            <input type="checkbox" id="autoscrollCheckbox" checked>
+                            <span>Auto-scroll</span>
+                        </label>
+                    </div>
+                    <div id="messageLog" class="message-log">
+                        <div class="message system">
+                            <span class="timestamp">[System]</span>
+                            <span class="content">Ready to connect to Bluetooth device...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Input -->
+                <div class="message-input-container">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Enter message to send..."
+                            disabled
+                        >
+                        <button id="sendBtn" class="btn btn-send" disabled>
+                            <span class="btn-icon">📤</span>
+                            Send
+                        </button>
+                    </div>
+
+                    <div class="encoding-settings">
+                        <label for="encodingSelect">Encoding</label>
+                        <select id="encodingSelect">
+                            <option value="ascii" selected>ASCII (1 byte)</option>
+                            <option value="utf-8">UTF-8</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <button class="btn btn-small" data-message="Hello" disabled>Hello</button>
+                        <button class="btn btn-small" data-message="Status?" disabled>Status?</button>
+                        <button class="btn btn-small" data-message="Test" disabled>Test</button>
+                        <button id="clearLogBtn" class="btn btn-small btn-clear">Clear Log</button>
+                        <button id="saveLogBtn" class="btn btn-small">💾 Save to TXT</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Device Information -->
+            <section class="info-section">
+                <h2>Device Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Device ID:</label>
+                        <span id="deviceId">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>GATT Connected:</label>
+                        <span id="gattStatus">No</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Services:</label>
+                        <span id="servicesCount">0</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Signal Strength:</label>
+                        <span id="signalStrength">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>MTU:</label>
+                        <span id="mtu">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Max Message Length:</label>
+                        <span id="maxMessageLength">-</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>⚠️ This interface requires Chrome browser with Web Bluetooth API support</p>
+            <p>Make sure to serve this page over HTTPS for Bluetooth access</p>
+        </footer>
+    </div>
+
+    <script type="module" src="dist/main.js"></script>
+</body>
+</html>

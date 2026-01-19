@@ -1,0 +1,43 @@
+{
+  "name": "bluetooth-web-interface",
+  "version": "1.0.0",
+  "description": "A modern web interface for Bluetooth communication using Web Bluetooth API",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "serve": "npx http-server . -p 8080 -c-1 --cors",
+    "serve:https": "node server.js",
+    "dev": "concurrently \"npm run build:watch\" \"npm run serve\"",
+    "dev:https": "concurrently \"npm run build:watch\" \"npm run serve:https\"",
+    "clean": "rimraf dist"
+  },
+  "keywords": [
+    "bluetooth",
+    "web-bluetooth",
+    "typescript",
+    "chrome",
+    "iot",
+    "communication"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/web-bluetooth": "^0.0.21",
+    "concurrently": "^8.2.2",
+    "http-server": "^14.1.1",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/bluetooth-web-interface.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/bluetooth-web-interface/issues"
+  },
+  "homepage": "https://github.com/yourusername/bluetooth-web-interface#readme"
+}
